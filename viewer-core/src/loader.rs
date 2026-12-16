@@ -95,7 +95,7 @@ fn load_image_sync(path: &Path) -> Result<LoadedImage, LoadError> {
     if extension == "svg" {
         return load_svg_at(path, MAX_TEX);
     }
-    if matches!(extension.as_str(), "heif" | "heic") {
+    if matches!(extension.as_str(), "heif" | "heic" | "avif") {
         return load_heif(path);
     }
 
@@ -282,7 +282,7 @@ fn load_thumbnail_sync(path: &Path, max_size: u32) -> Result<LoadedImage, LoadEr
     if extension == "svg" {
         return load_svg_at(path, max_size);
     }
-    if matches!(extension.as_str(), "heif" | "heic") {
+    if matches!(extension.as_str(), "heif" | "heic" | "avif") {
         let loaded = load_heif(path)?;
         if loaded.width <= max_size && loaded.height <= max_size {
             return Ok(loaded);
